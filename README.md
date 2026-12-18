@@ -7,6 +7,7 @@
 <sup>1</sup>University of Surrey &nbsp; <sup>2</sup>Yale University &nbsp; <sup>3</sup>Tongji University &nbsp; <sup>4</sup>University of York &nbsp; <sup>5</sup>Shenzhen University of Advanced Technology &nbsp; <sup>\*</sup>Corresponding author
 
 [![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4b44ce.svg)](https://openreview.net/forum?id=bm5Bvszv36)
+[![Project Page](https://img.shields.io/badge/Project-Page-2ea44f.svg)](https://duterscmy.github.io/tc-apd-introduction)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 </div>
