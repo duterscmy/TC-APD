@@ -1,0 +1,36 @@
+# Fixed 500-example XSum test subset (seed 2027). Build it once with
+#   python tools/prepare_xsum_500.py --output-dir data/xsum_500 --model-path $MODEL_PATH
+# Paths are relative to the repository root (the scripts run from there).
+task: xsum_500
+dataset_path: json
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    test: data/xsum_500/test.jsonl
+output_type: generate_until
+training_split: null
+validation_split: null
+test_split: test
+num_fewshot: 0
+doc_to_text: "Summarize the following BBC article in one concise sentence.\n\nArticle:\n{{document}}\n\nSummary:"
+doc_to_target: "{{summary}}"
+generation_kwargs:
+  until:
+    - "\n\n"
+    - "<|eot_id|>"
+  do_sample: false
+process_results: !function xsum_500_utils.process_results
+metric_list:
+  - metric: rouge1
+    aggregation: mean
+    higher_is_better: true
+  - metric: rouge2
+    aggregation: mean
+    higher_is_better: true
+  - metric: rougeL
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+  subset_seed: 2027
+  subset_size: 500

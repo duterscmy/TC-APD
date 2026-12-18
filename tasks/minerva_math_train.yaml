@@ -1,0 +1,8 @@
+# Calibration source used in the paper ("Minerva-Math training set").
+# Run with --limit 5000 to reproduce the 5,000-trace calibration pool.
+include: minerva_math_base.yaml
+task: minerva_math_train
+dataset_path: ricdomolm/MATH-500
+dataset_name: default
+training_split: train
+test_split: train

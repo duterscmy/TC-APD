@@ -1,0 +1,8 @@
+# MATH500 (HuggingFaceH4/MATH-500), Minerva prompt and answer checking.
+# Main results use num_fewshot=0; Fig. 6 uses num_fewshot=3.
+include: minerva_math_base.yaml
+task: minerva_math500
+dataset_path: HuggingFaceH4/MATH-500
+dataset_name: default
+training_split: null
+test_split: test

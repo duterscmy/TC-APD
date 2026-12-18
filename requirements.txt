@@ -1,0 +1,15 @@
+# PyTorch 2.2.2 (CUDA 12.1) is installed separately, see README.
+transformers==4.38.2
+accelerate==0.27.2
+datasets==2.18.0
+lm-eval==0.4.8
+numpy<2
+pandas
+sentencepiece
+# benchmark-specific extras
+math-verify[antlr4_13_2]   # MATH500 scoring
+rouge-score                # XSum
+langdetect                 # IFEval
+immutabledict              # IFEval
+nltk                       # IFEval
+# INT8 GPTQ experiment only (Table A16): auto-gptq, optimum
