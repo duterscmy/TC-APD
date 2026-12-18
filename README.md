@@ -2,7 +2,7 @@
 
 # Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models
 
-**Mingyu Cao**<sup>1</sup>, **Lingfei Qian**<sup>2</sup>, **Yan Wang**<sup>2</sup>, **Liang He**<sup>3</sup>, **Da Li**<sup>4</sup>, **Xilu Wang**<sup>1</sup>, **Lu Yin**<sup>5,\*</sup>
+[**Mingyu Cao**](https://duterscmy.github.io/)<sup>1</sup>, [**Lingfei Qian**](https://scholar.google.com/citations?user=EYKXSgUAAAAJ)<sup>2</sup>, **Yan Wang**<sup>2</sup>, **Liang He**<sup>3</sup>, [**Da Li**](https://dali-dl.github.io/)<sup>4</sup>, [**Xilu Wang**](https://scholar.google.com/citations?user=Xmlr1xQAAAAJ)<sup>1</sup>, [**Lu Yin**](https://luuyin.com/)<sup>5,\*</sup>
 
 <sup>1</sup>University of Surrey &nbsp; <sup>2</sup>Yale University &nbsp; <sup>3</sup>Tongji University &nbsp; <sup>4</sup>University of York &nbsp; <sup>5</sup>Shenzhen University of Advanced Technology &nbsp; <sup>\*</sup>Corresponding author
 
@@ -35,12 +35,6 @@ export MODEL_PATH=$PWD/models/LLaDA-8B-Instruct
 
 ## Quick start
 
-```bash
-LIMIT=20 BENCHMARKS=gsm8k bash scripts/1_main.sh standard tc_apd@0.90
-```
-
-Or in Python:
-
 ```python
 from tc_apd import DecodeConfig, TokenThresholdTable, decode
 
@@ -67,10 +61,6 @@ One script per experiment. Each script runs its whole pipeline, skips runs that 
 Useful variables: `OUT_ROOT` (default `outputs`), `BENCHMARKS`, `LIMIT` (first N examples), `DRY_RUN=1` (print the commands only), and `LAUNCHER` (default `accelerate launch --num_processes 1`; e.g. `srun python` on Slurm).
 
 **Threshold tables.** `thresholds/llada-8b-instruct/` holds the calibrated tables: Minerva-Math (the default, used for all main results), GSM8K, ACE-Code, and the three pooled. Each table is a `.json` that maps a token id to its threshold, with an audit `.csv` next to it.
-
-**Notes.**
-- The results were obtained on A100 GPUs. Accuracy may differ by a few tenths of a point across hardware and library versions; NFE does not depend on the hardware.
-- Dynamic-DLLM + TC-APD and the MGSM-Chinese setup were rewritten for this release from the descriptions in the paper.
 
 ## Citation
 
