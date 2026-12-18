@@ -1,22 +1,28 @@
 #!/usr/bin/env bash
-# Shared settings and helpers for all experiment scripts. Source, don't run.
+# Shared settings and helpers for scripts/[0-4]_*.sh. Source, don't run.
 #
 # Required:
-#   MODEL_PATH          local path or HF id of LLaDA-8B-Instruct
+#   MODEL_PATH   local directory of LLaDA-8B-Instruct
 # Optional:
-#   OUT_ROOT            where logs/results go            (default: outputs)
-#   LAUNCHER            how to start python              (default: "accelerate launch --num_processes 1")
-#   LIMIT               evaluate only the first N examples (smoke tests)
-#   DRY_RUN=1           print the commands instead of running them
-#   PYTHON              interpreter for CPU-side tools     (default: python)
-#   TABLE               threshold table for TC-APD       (default: Minerva-Math 5k, as in the paper)
+#   OUT_ROOT     where logs and results go                (default: outputs)
+#   LAUNCHER     how a Python entry point is started      (default: "accelerate launch --num_processes 1")
+#                e.g. "accelerate launch --num_processes 4" or "srun python"
+#   BENCHMARKS   restrict the benchmarks of a script      (default: per script)
+#   LIMIT        only the first N examples (smoke test)
+#   DRY_RUN=1    print the commands instead of running them
+#   PYTHON       interpreter for CPU-side tools           (default: python)
+#   TABLE        TC-APD threshold table                   (default: Minerva-Math 5k, as in the paper)
+#
+# Every run writes ${OUT_ROOT}/<group>/<benchmark>/<run>/run.log plus the
+# lm-eval results; runs that already have results are skipped, so scripts can
+# be restarted after an interruption.
 
 set -euo pipefail
 
 TCAPD_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${TCAPD_ROOT}"
 
-: "${MODEL_PATH:?Set MODEL_PATH to your LLaDA-8B-Instruct checkpoint (local dir or GSAI-ML/LLaDA-8B-Instruct)}"
+: "${MODEL_PATH:?Set MODEL_PATH to your local LLaDA-8B-Instruct directory}"
 OUT_ROOT="${OUT_ROOT:-outputs}"
 mkdir -p "${OUT_ROOT}" && OUT_ROOT="$(cd "${OUT_ROOT}" && pwd)"   # absolute path
 LAUNCHER="${LAUNCHER:-accelerate launch --num_processes 1}"
@@ -128,7 +134,45 @@ run_cmd() {
   fi
   mkdir -p "${run_dir}"
   echo "[run] ${run_dir}"
-  "$@" > "${run_dir}/run.log" 2>&1 || { echo "[fail] see ${run_dir}/run.log" >&2; return 1; }
+  # A failed run is reported and skipped so that a long batch keeps going.
+  "$@" > "${run_dir}/run.log" 2>&1 || echo "[fail] see ${run_dir}/run.log" >&2
+}
+
+# ---------------------------------------------------------------------------
+# Calibration helpers
+#   collect_traces <minerva_math|gsm8k|acecode>  -> ${OUT_ROOT}/calibration/<source>/run.log
+#   build_table <output.json> <trace.log>...      (CPU; pools several logs)
+# ---------------------------------------------------------------------------
+NUM_TRACES="${NUM_TRACES:-5000}"
+
+trace_log() { echo "${OUT_ROOT}/calibration/$1/run.log"; }
+
+collect_traces() {
+  local source="$1" task
+  case "${source}" in
+    minerva_math) task=minerva_math_train ;;
+    gsm8k)        task=gsm8k_cot_zeroshot_train ;;
+    acecode)      task=acecode_generate ;;
+    *) echo "Unknown calibration source '${source}'" >&2; return 1 ;;
+  esac
+  local run_dir="${OUT_ROOT}/calibration/${source}"
+  # Standard decoding (256 steps, block 32) that logs every intermediate
+  # top-1 prediction; the log of 5,000 problems is several GB.
+  # shellcheck disable=SC2206
+  local cmd=(${LAUNCHER} eval_llada.py --tasks "${task}" --include_path "${TCAPD_ROOT}/tasks"
+             --num_fewshot 0 --limit "${NUM_TRACES}" --model llada_dist --batch_size 1
+             --log_samples --output_path "${run_dir}"
+             --model_args "$(base_args 256 32),decoder=standard,print_detail_log=true")
+  run_cmd "${run_dir}" "${cmd[@]}"
+}
+
+build_table() {
+  local output="$1"; shift
+  if [[ "${DRY_RUN:-0}" == 1 ]]; then echo "${PYTHON} tools/build_table.py $* --output ${output}"; return 0; fi
+  # Paper setting: rho 0.995, N_min 200, A_min 100, grid 1.00 -> 0.01 step 0.005.
+  "${PYTHON}" tools/build_table.py "$@" --output "${output}" \
+    --rho 0.995 --min-token-observations 200 --min-accepted-observations 100 \
+    --threshold-start 1.0 --threshold-end 0.01 --grid-step 0.005
 }
 
 # summarize <group dir>: print the Acc / NFE / SpeedUp table of a group.
