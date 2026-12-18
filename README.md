@@ -17,9 +17,9 @@
 
 At each step, a masked position whose top-1 prediction is token $v$ is committed when its confidence reaches $\tau_v$, the smallest threshold at which predictions of $v$ were final-consistent at least 99.5% of the time during calibration. Tokens without enough calibration evidence use a default threshold.
 
-## Results
+## Main Results on LLaDA
 
-<p align="center"><img src="assets/table1.png" width="820" alt="Table 1: main results on LLaDA-8B-Instruct"></p>
+<p align="center"><img src="assets/table1.png" width="85%" alt="Main results on LLaDA-8B-Instruct"></p>
 
 ## Installation
 
