@@ -13,7 +13,7 @@
 
 **TC-APD** replaces the single global confidence threshold of adaptive parallel decoding with a **per-token threshold**, calibrated once offline from standard-decoding traces. It is training-free, costs one table lookup at inference, and plugs into other parallel decoders such as SOAR and Dynamic-DLLM.
 
-<p align="center"><img src="assets/overview.png" width="720" alt="TC-APD overview"></p>
+<p align="center"><img src="assets/overview.png" width="75%" alt="TC-APD overview"></p>
 
 At each step, a masked position whose top-1 prediction is token $v$ is committed when its confidence reaches $\tau_v$, the smallest threshold at which predictions of $v$ were final-consistent at least 99.5% of the time during calibration. Tokens without enough calibration evidence use a default threshold.
 
