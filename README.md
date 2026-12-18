@@ -21,6 +21,12 @@ At each step, a masked position whose top-1 prediction is token $v$ is committed
 
 <p align="center"><img src="assets/table1.png" width="85%" alt="Main results on LLaDA-8B-Instruct"></p>
 
+At the same maximum threshold, TC-APD outperforms fixed-threshold APD: at 0.90 it lowers the average NFE from 94.7 to 68.6 (×2.70 → ×3.73 speedup) while matching the accuracy of standard decoding (48.0 vs. 47.9).
+
+<p align="center"><img src="assets/decoding_path.png" width="85%" alt="Decoding path of fixed-threshold APD vs. TC-APD on one example"></p>
+
+Decoding paths of one block of the same example (each cell is a token committed at a given step). Fixed-threshold APD is held back by a few low-confidence tokens and needs 18 steps; TC-APD finishes the block in 8 steps (−56%).
+
 ## Installation
 
 ```bash
