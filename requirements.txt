@@ -7,7 +7,7 @@ numpy<2
 pandas
 sentencepiece
 # benchmark-specific extras
-math-verify[antlr4_13_2]   # MATH500 scoring
+math-verify[antlr4_11_0]   # MATH500 scoring; lm-eval needs antlr 4.11
 rouge-score                # XSum
 langdetect                 # IFEval
 immutabledict              # IFEval
