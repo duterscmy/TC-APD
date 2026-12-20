@@ -2,9 +2,9 @@
 
 # Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models
 
-[**Mingyu Cao**](https://duterscmy.github.io/)<sup>1</sup>, [**Lingfei Qian**](https://scholar.google.com/citations?user=EYKXSgUAAAAJ)<sup>2</sup>, [**Yan Wang**](https://medicine.yale.edu/profile/yan-wang-yw937/)<sup>2</sup>, [**Liang He**](https://scholar.google.com/citations?user=x9IV88MAAAAJ)<sup>3</sup>, [**Da Li**](https://dali-dl.github.io/)<sup>4</sup>, [**Xilu Wang**](https://scholar.google.com/citations?user=Xmlr1xQAAAAJ)<sup>1</sup>, [**Lu Yin**](https://luuyin.com/)<sup>5,\*</sup>
+[**Mingyu Cao**](https://duterscmy.github.io/)<sup>1,\*</sup>, [**Liang He**](https://scholar.google.com/citations?user=x9IV88MAAAAJ)<sup>2,\*</sup>, [**Lingfei Qian**](https://scholar.google.com/citations?user=EYKXSgUAAAAJ)<sup>3</sup>, [**Yan Wang**](https://medicine.yale.edu/profile/yan-wang-yw937/)<sup>3</sup>, [**Da Li**](https://dali-dl.github.io/)<sup>4</sup>, [**Xilu Wang**](https://scholar.google.com/citations?user=Xmlr1xQAAAAJ)<sup>1</sup>, [**Lu Yin**](https://luuyin.com/)<sup>5,✉</sup>
 
-<sup>1</sup>University of Surrey &nbsp; <sup>2</sup>Yale University &nbsp; <sup>3</sup>Tongji University &nbsp; <sup>4</sup>University of York &nbsp; <sup>5</sup>Shenzhen University of Advanced Technology &nbsp; <sup>\*</sup>Corresponding author
+<sup>1</sup>University of Surrey &nbsp; <sup>2</sup>Tongji University &nbsp; <sup>3</sup>Yale University &nbsp; <sup>4</sup>University of York &nbsp; <sup>5</sup>Shenzhen University of Advanced Technology &nbsp; <sup>\*</sup>Equal contribution &nbsp; <sup>✉</sup>Corresponding author
 
 <img src="assets/affiliations.png" width="70%" alt="Yale University, University of Surrey, Tongji University, University of York, Shenzhen University of Advanced Technology">
 
@@ -76,7 +76,7 @@ Useful variables: `OUT_ROOT` (default `outputs`), `BENCHMARKS`, `LIMIT` (first N
 ```bibtex
 @inproceedings{cao2027tcapd,
   title     = {Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models},
-  author    = {Cao, Mingyu and Qian, Lingfei and Wang, Yan and He, Liang and Li, Da and Wang, Xilu and Yin, Lu},
+  author    = {Cao, Mingyu and He, Liang and Qian, Lingfei and Wang, Yan and Li, Da and Wang, Xilu and Yin, Lu},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027}
 }
